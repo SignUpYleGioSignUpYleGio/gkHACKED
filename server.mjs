@@ -163,7 +163,7 @@ const production = process.env.NODE_ENV === 'production' || process.argv.include
 
 if (production) {
   app.use(express.static(path.join(__dirname, 'dist')));
-  app.get('*', (_request, response) => {
+  app.get('/{*splat}', (_request, response) => {
     response.sendFile(path.join(__dirname, 'dist', 'index.html'));
   });
 } else {
